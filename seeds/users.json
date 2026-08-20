@@ -1,0 +1,27 @@
+[
+  {
+    "username": "Alex",
+    "email": "alex@foodblog.dev",
+    "password": "password12345"
+  },
+  {
+    "username": "Priya",
+    "email": "priya@foodblog.dev",
+    "password": "password12345"
+  },
+  {
+    "username": "Marco",
+    "email": "marco@foodblog.dev",
+    "password": "password12345"
+  },
+  {
+    "username": "Sofia",
+    "email": "sofia@foodblog.dev",
+    "password": "password12345"
+  },
+  {
+    "username": "Ethan",
+    "email": "ethan@foodblog.dev",
+    "password": "password12345"
+  }
+]

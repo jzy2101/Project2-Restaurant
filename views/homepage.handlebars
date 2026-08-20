@@ -1,0 +1,74 @@
+<section class="page-header">
+  <div>
+    <h2 class="page-title">Lunch Menu</h2>
+    <p class="page-subtitle">
+      11am - 2pm, Monday - Friday
+    </p>
+  </div>
+
+  <div class="page-actions">
+    <button class="btn btn--primary" id="add-to-cart" title="Add to Cart">
+      Add to Cart
+    </button>
+    <button class="btn btn--secondary" id="subtract-from-cart" title="Subtract from Cart">
+      Subtract from Cart
+    </button>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card__header">
+    <h3 class="card__title">Products</h3>
+    <span class="badge">{{products.length}} total menu items</span>
+  </div>
+
+  <div class="list">
+    {{#each products as |product|}}
+      <div class="list__row">
+        <div class="list__left">
+          <span class="emoji" aria-hidden="true">{{{get_emoji}}}</span>
+
+          <div>
+            <div class="list__title">{{product.name}}</div>
+            <div class="list__meta">
+              <span class="muted">{{product.description}}</span>
+              <span class="muted">•</span>
+              <span class="muted">Price: ${{product.price}}</span>
+              {{#if product.members_only}}
+              <span class="muted">•</span>
+              <span class="badge" style="background-color: #ff6b6b;">👑 Members Only</span>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+
+        <div class="list__right">
+          <div class="cart-controls">
+            <input 
+              type="number" 
+              class="quantity-input" 
+              value="" 
+              min="1" 
+              step="1"
+              data-product-id="{{product.id}}"
+              aria-label="Quantity for {{product.name}}"
+            />
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+</section>
+
+{{!-- <section class="hint">
+  <h4 class="hint__title">Next step: Todo List MVP</h4>
+  <ul class="hint__list">
+    <li>Create a
+      <code>todos</code>
+      table linked to
+      <code>users</code>
+      (user_id).</li>
+    <li>Show each user’s todos under their row.</li>
+    <li>Add a form + POST route to create a todo.</li>
+  </ul>
+</section> --}}

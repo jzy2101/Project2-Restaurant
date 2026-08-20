@@ -1,0 +1,49 @@
+<section class="page-header">
+  <div>
+    <h2 class="page-title">Cart</h2>
+    <p class="page-subtitle">
+      Customer's Current Order
+    </p>
+  </div>
+
+  <div class="page-actions">
+    <button class="btn btn--primary" disabled title="Coming soon">
+      Checkout
+    </button>
+    <button class="btn" disabled title="Coming soon">
+      Cancel Order
+    </button>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card__header">
+    <h3 class="card__title">Products</h3>
+    <span class="badge">Total: ${{orderTotal}}</span>
+  </div>
+
+  <div class="list">
+    {{#each orderdetails as |orderdetail|}}
+      <div class="list__row">
+        <div class="list__left">
+          <span class="emoji" aria-hidden="true">{{{get_emoji}}}</span>
+
+          <div>
+            <div class="list__title">{{orderdetail.name}}</div>
+            <div class="list__meta">
+              <span class="muted">{{orderdetail.product.name}}</span>
+              <span class="muted">Amount: {{orderdetail.quantity}}</span>
+              <span class="muted">Subtotal: ${{orderdetail.subtotal}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="list__right">
+          <div class="cart-controls">
+
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+</section>

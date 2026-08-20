@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Chicken Fingers",
+    "price": 10.99,
+    "description": "Crispy fried chicken strips",
+    "members_only": false
+  },
+  {
+    "name": "Cheeseburger",
+    "price": 15.99,
+    "description": "Juicy beef patty with melted cheese",
+    "members_only": false
+  },
+  {
+    "name": "Fish and Chips",
+    "price": 23.99,
+    "description": "Crispy fried fish with golden chips",
+    "members_only": true
+  },
+  {
+    "name": "Mac and Cheese",
+    "price": 12.99,
+    "description": "Creamy macaroni with melted cheese",
+    "members_only": true
+  },
+  {
+    "name": "Coleslaw",
+    "price": 8.99,
+    "description": "Refreshing cabbage salad with tangy dressing",
+    "members_only": false
+  }
+]
