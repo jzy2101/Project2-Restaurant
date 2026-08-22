@@ -1,36 +1,50 @@
-<div class="row">
-  <section class="card">
-    <h2>Login</h2>
+<div class="auth-page">
+  <div class="auth-forms">
+    <section class="card auth-card">
+      <div class="auth-card__heading">
+        <span class="auth-card__eyebrow">Welcome back</span>
+        <h2>Login</h2>
+      </div>
     <form class="login-form">
-      <label for="email-login">Email</label>
-      <input id="email-login" type="email" />
+        <div class="form-field">
+          <label for="email-login">Email</label>
+          <input id="email-login" type="email" autocomplete="email" placeholder="you@example.com" />
+        </div>
 
-      <label for="password-login">Password</label>
-      <input id="password-login" type="password" />
+        <div class="form-field">
+          <label for="password-login">Password</label>
+          <input id="password-login" type="password" autocomplete="current-password" placeholder="Enter your password" />
+        </div>
 
-      <div style="margin-top:10px;">
-        <button class="btn btn-primary" type="submit">Login</button>
+        <button class="btn btn-primary auth-submit" type="submit">Login <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section class="card auth-card auth-card--signup">
+      <div class="auth-card__heading">
+        <span class="auth-card__eyebrow">New to Our Kitchen?</span>
+        <h2>Create account</h2>
       </div>
-    </form>
-  </section>
+      <form class="signup-form">
+        <div class="form-field">
+          <label for="name-signup">Name</label>
+          <input id="name-signup" autocomplete="name" placeholder="Your name" />
+        </div>
 
-  <section class="card">
-    <h2>Create account</h2>
-    <form class="signup-form">
-      <label for="name-signup">Name</label>
-      <input id="name-signup" />
+        <div class="form-field">
+          <label for="email-signup">Email</label>
+          <input id="email-signup" type="email" autocomplete="email" placeholder="you@example.com" />
+        </div>
 
-      <label for="email-signup">Email</label>
-      <input id="email-signup" type="email" />
+        <div class="form-field">
+          <label for="password-signup">Password</label>
+          <input id="password-signup" type="password" autocomplete="new-password" placeholder="Create a password" />
+        </div>
 
-      <label for="password-signup">Password</label>
-      <input id="password-signup" type="password" />
-
-      <div style="margin-top:10px;">
-        <button class="btn btn-primary" type="submit">Sign up</button>
-      </div>
-    </form>
-  </section>
+        <button class="btn btn-primary auth-submit" type="submit">Sign up <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+  </div>
 </div>
 
 <script src="/js/login.js"></script>

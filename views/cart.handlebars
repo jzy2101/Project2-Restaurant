@@ -7,10 +7,10 @@
   </div>
 
   <div class="page-actions">
-    <button class="btn btn--primary" disabled title="Coming soon">
+    <button id="checkout-btn" class="btn btn--primary">
       Checkout
     </button>
-    <button class="btn" disabled title="Coming soon">
+    <button id="cancel-order-btn" class="btn">
       Cancel Order
     </button>
   </div>
@@ -19,31 +19,41 @@
 <section class="card">
   <div class="card__header">
     <h3 class="card__title">Products</h3>
-    <span class="badge">Total: ${{orderTotal}}</span>
   </div>
 
-  <div class="list">
+  <div class="invoice">
+    <div class="invoice__row invoice__row--head">
+      <span class="invoice__item">Item</span>
+      <span class="invoice__qty">Qty</span>
+      <span class="invoice__subtotal">Subtotal</span>
+    </div>
+
     {{#each orderdetails as |orderdetail|}}
-      <div class="list__row">
-        <div class="list__left">
-          <span class="emoji" aria-hidden="true">{{{get_emoji}}}</span>
-
-          <div>
-            <div class="list__title">{{orderdetail.name}}</div>
-            <div class="list__meta">
-              <span class="muted">{{orderdetail.product.name}}</span>
-              <span class="muted">Amount: {{orderdetail.quantity}}</span>
-              <span class="muted">Subtotal: ${{orderdetail.subtotal}}</span>
-            </div>
-          </div>
+      <div class="invoice__row" data-order-row data-product-id="{{orderdetail.product.id}}">
+        <div class="invoice__item">
+          <img class="invoice__thumb" src="{{orderdetail.product.image_url}}" alt="{{orderdetail.product.name}}" />
+          <span class="invoice__name">{{orderdetail.product.name}}</span>
         </div>
-
-        <div class="list__right">
-          <div class="cart-controls">
-
-          </div>
-        </div>
+        <span class="invoice__qty">
+          <input
+            type="number"
+            class="quantity-input"
+            min="0"
+            value="{{orderdetail.quantity}}"
+            data-product-id="{{orderdetail.product.id}}"
+            data-quantity-input
+          />
+        </span>
+        <span class="invoice__subtotal" data-subtotal>${{orderdetail.subtotal}}</span>
       </div>
     {{/each}}
+
+    <div class="invoice__row invoice__row--total">
+      <span class="invoice__item">Total</span>
+      <span class="invoice__qty"></span>
+      <span class="invoice__subtotal" data-cart-total>${{orderTotal}}</span>
+    </div>
   </div>
 </section>
+
+<script src="/js/cart.js"></script>

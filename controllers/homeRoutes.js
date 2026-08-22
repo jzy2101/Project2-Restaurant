@@ -6,7 +6,7 @@ router.get('/', async (req, res) => {
   try {
     // Get all products, sorted by name
     const productData = await Product.findAll({
-      attributes: ['id', 'name', 'price', 'description', 'members_only'],
+      attributes: ['id', 'name', 'price', 'description', 'image_url', 'members_only'],
       order: [['name', 'ASC']],
     });
 
@@ -35,7 +35,7 @@ router.get('/cart', async (req, res) => {
     const orderdetailData = await OrderDetails.findAll({
       include: [{
         model: Product,
-        attributes: ['id', 'name', 'price'],
+        attributes: ['id', 'name', 'price', 'image_url'],
       }],
       order: [[{ model : Product, as: 'Product'}, 'name', 'ASC'] ],
     });

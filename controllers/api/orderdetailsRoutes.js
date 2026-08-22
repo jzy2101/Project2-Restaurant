@@ -42,15 +42,30 @@ router.post("/", async (req, res) => {
 
 router.put("/:id", async (req, res) => {
   try {
-    const updated = await OrderDetails.update({ 
-      quantity: req.body.quantity 
-    }, {
-      where: { product_id: req.params.id }
+    const quantity = parseInt(req.body.quantity, 10);
+
+    if (Number.isNaN(quantity) || quantity < 0) {
+      return res.status(400).json({ message: "Quantity must be 0 or greater." });
+    }
+
+    const orderDetail = await OrderDetails.findOne({
+      where: { product_id: req.params.id },
     });
 
-    if (!updated[0])
+    if (!orderDetail)
       return res.status(404).json({ message: "No order detail found for this product." });
-    res.status(200).json({ message: "Updated." });
+
+    // A quantity of 0 removes the item from the cart
+    if (quantity === 0) {
+      await orderDetail.destroy();
+      return res.status(200).json({ deleted: true, product_id: req.params.id });
+    }
+
+    const product = await Product.findByPk(req.params.id);
+    const subtotal = parseFloat((parseFloat(product.price) * quantity).toFixed(2));
+
+    const updatedOrderDetail = await orderDetail.update({ quantity, subtotal });
+    res.status(200).json(updatedOrderDetail);
   } catch (err) {
     res.status(400).json(err);
   }
@@ -64,6 +79,16 @@ router.delete("/:id", async (req, res) => {
     if (!deleted)
       return res.status(404).json({ message: "No order detail found for this product." });
     res.status(200).json({ message: "Deleted." });
+  } catch (err) {
+    res.status(500).json(err);
+  }
+});
+
+// Clear the entire cart
+router.delete("/", async (req, res) => {
+  try {
+    await OrderDetails.destroy({ where: {}, truncate: true });
+    res.status(200).json({ message: "Cart cleared." });
   } catch (err) {
     res.status(500).json(err);
   }
