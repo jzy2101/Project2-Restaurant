@@ -20,6 +20,6 @@ It is built with an MVC structure using Express, Handlebars, Sequelize, and Post
 - JavaScript
 
 ## Deployed Application
-- Live URL: https://your-deployed-app-url.com
+- Live URL: https://project2-restaurant-55dl.onrender.com
 
 
